@@ -5,109 +5,46 @@
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\HTML\HTMLHelper;
 
-use HITScoutingNL\Library\KampInfo\Helper\KampInfoUrlHelper;
-
 /** @var HITScoutingNL\Component\KampInfo\Site\View\Courant\HtmlView $this */
 
 // config
 $params = ComponentHelper::getParams('com_kampinfo');
-$useComponentUrls = $params->get('useComponentUrls') === 1;
-$iconFolderSmall = $params->get('iconFolderSmall');
-$iconExtension = $params->get('iconExtension');
 
-$aantalIngeschreven = 0;
-$aantalGereserveerd = 0;
-
-$project = $this->project;
+$project = $this->hitCourantData;
 
 ?> 
-<div class="rt-article">
-    <div class="item-page">
-        <div class="module-content-pagetitle">
-            <div class="module-l">
-                <div class="module-r">
-                    <div class="rt-headline">
-                        <div class="module-title">
-                            <div class="module-title2">
-                                <h1 class="title rt-pagetitle">HIT-activiteiten <?php echo ($project->jaar); ?></h1>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="clear"></div>
+<div class="com-content-article item-page">
+    <meta itemprop="inLanguage" content="nl-NL">
+    <div class="page-header">
+        <h1>HIT Courant</h1>
+    </div>
+
+    <div class="com-content-article__body">
+        <div class="hitco">
+            <div class="hitco-main">
+                <img class="hitco-cover" src="<?= $project->courantVoorkant ?>" width="480" height="679" alt="Voorkant van de HIT Courant">
+                <div class="hitco-body">
+                    <p class="hitco-label">HIT Courant <?php echo ($project->jaar); ?></p>
+
+                    <h2>Alle HITs in één krant</h2>
+                    <?php if (!$project->hitCourantOnline): ?>
+                        <p class="hitco-warning">De HIT Courant is nog niet online. Vanaf <?= HTMLHelper::_('date', $project->courantOnlineVanaf, 'j F Y') ?> kun je hem hier bekijken.</p>
+                        <?php if (!empty($project->courantLink)): ?>
+                            <p class="hitco-warning">Wil je alvast een kijkje nemen? Bekijk dan de HIT Courant van vorig jaar.</p>
+                            <p class="hitco-actions">
+                                <a class="hitco-btn" href="<?= $project->courantLink ?>" target="_blank" rel="noopener">Courant van vorig jaar</a>
+                            </p>
+                        <?php endif; ?>
+                    <?php else: ?>
+                        <p>In de HIT Courant staan alle kampen van de <?= count($project->plaatsen) ?> HIT-plaatsen bij elkaar: wat je gaat doen, voor welke leeftijd en wat het kost. Handig om samen met je groep of je ouders door te bladeren en te kiezen.</p>
+                        <p class="hitco-actions">
+                            <a class="hitco-btn" href="<?= $project->courantLink ?>" target="_blank" rel="noopener">Bekijk de Courant (pdf)</a>
+                            <a class="hitco-btn hitco-btn-line" href="/hit-activiteiten/hit-kiezer">Naar de HIT Kiezer</a>
+                        </p>
+                    <?php endif; ?>
                 </div>
             </div>
-        </div>
-
-        <div class="module-content">
-            <div class="module-l">
-                <div class="module-r">
-                    <div class="module-inner">
-                        <div class="module-inner2">
-
-<p><strong>In dit overzicht vind je alle HITs van <?php echo ($project->jaar); ?>, gesorteerd per HIT-plaats. </strong></p>
-<p>Vind je het moeilijk een keuze te maken? Gebruik dan de speciale <a href="hit-activiteiten/hit-kiezer">HIT-kiezer</a>!
-   Hiermee kun je kijken welke HIT er bij je past, op basis van je leeftijd tijdens de HIT, je budget, en dingen die je graag
-   wilt doen bij een HIT of juist liever niet.</p>
-
-<table id="overzicht">
-    <?php foreach ($project->plaatsen as $plaats) { ?>
-    <thead>
-        <tr>
-            <th class="kolom1"><a href="<?php echo KampInfoUrlHelper::plaatsURL($plaats, $project->jaar, $useComponentUrls); ?>"><?php echo $plaats->naam;?></a></th>
-            <th class="kolom2">Leeftijd</th>
-            <th class="kolom3">Groep</th>
-            <th class="kolom4">&nbsp;</th>
-        </tr>
-    </thead>
-    <tbody>
-        <?php foreach ($plaats->kampen as $kamp) { ?>
-        <?php 
-                $aantalIngeschreven += $kamp->aantalDeelnemers;
-                $aantalGereserveerd += $kamp->gereserveerd;
-        ?>
-        <tr>
-            <td class="kolom1">
-                <a  href="<?php echo KampInfoUrlHelper::activiteitURL($plaats, $kamp, $project->jaar, $useComponentUrls); ?>"
-                    title="<?php echo KampInfoUrlHelper::fuzzyIndicatieVol($kamp); ?>"
-                >
-                    <?= HTMLHelper::_('kamp.naam', $kamp) ?>
-                </a>
-            </td>
-            <td class="kolom2"><?php echo $kamp->minimumLeeftijd; ?>&nbsp;-&nbsp;<?php echo $kamp->maximumLeeftijd; ?></td>
-            <td class="kolom3">
-                <?php
-                    $subgroepMin = $kamp->subgroepsamenstellingMinimum;
-                    $subgroepMax = $kamp->subgroepsamenstellingMaximum;
-                    if ($subgroepMin == 0 || $subgroepMax == 0) {
-                        echo '&nbsp;';
-                    } elseif ($subgroepMin == $subgroepMax) {
-                        echo "$subgroepMin pers.";
-                    } else {
-                        echo "$subgroepMin - $subgroepMax pers.";
-                    }
-                ?>
-            </td>
-            <td class="kolom4">
-                <?= HTMLHelper::_('kamp.icoontjes', $kamp) ?>
-            </td>
-        </tr>
-        <?php } ?>
-    </tbody>
-    <?php } ?>
-    <tfoot>
-        <tr>
-            <th colspan="4">Totaal aantal gereserveerd: <?php echo $aantalGereserveerd; ?>, waarvan al ingeschreven: <?php echo ($aantalIngeschreven); ?>.
-            <?php if (!empty($project->laatstBijgewerktOp)) : ?>
-                Laatst bijgewerkt op: <?php echo $project->laatstBijgewerktOp; ?></th>
-            <?php endif; ?>
-        </tr>
-    </tfoot>
-</table>
-
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <p class="hitco-more">Liever op de site kijken? Bekijk <a href="/hit-activiteiten/overzicht">alle kampen op een rij</a> of kies eerst <a href="/hit-plaatsen/overzicht">een HIT-plaats</a>.</p>
         </div>
     </div>
 </div>

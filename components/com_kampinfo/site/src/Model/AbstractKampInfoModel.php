@@ -37,6 +37,30 @@ abstract class AbstractKampInfoModel extends BaseDatabaseModel {
         }
     }
 
+    protected function getVorigHitProject($projectId) {
+        $db = $this->getDatabase();
+
+        $query = $db->getQuery(true)
+            ->select('p1.*')
+            ->from($db->quoteName('#__kampinfo_hitproject', 'p1'))
+            ->join(
+                'LEFT',
+                $db->quoteName('#__kampinfo_hitproject', 'p2'),
+                $db->quoteName('p1.jaar') .' = '. $db->quoteName('p2.jaar') .' - 1'
+            )
+            ->where($db->quoteName('p2.id') .' = :projectId')
+            ->bind(':projectId', $projectId, ParameterType::INTEGER)
+        ;
+
+        try {
+            $db->setQuery($query);
+            $project = $db->loadObjectList();
+            return $project[0];
+        } catch (\Exception $e) {
+            throw new GenericDataException($e->getMessage(), 500);
+        }
+    }
+
     protected function getHitPlaatsen($projectId) {
         $db = $this->getDatabase();
 

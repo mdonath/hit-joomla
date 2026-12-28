@@ -6,14 +6,19 @@
   "license": "GPL-2.0+",
   "assets": [
     {
-      "name": "com_kampinfo.style.overzicht",
-      "type": "style",
-      "uri": "com_kampinfo/overzicht.css"
-    },
-    {
       "name": "com_kampinfo.style.activiteit",
       "type": "style",
       "uri": "com_kampinfo/activiteit.css"
+    },
+    {
+      "name": "com_kampinfo.style.courant",
+      "type": "style",
+      "uri": "com_kampinfo/courant.css"
+    },
+    {
+      "name": "com_kampinfo.style.overzicht",
+      "type": "style",
+      "uri": "com_kampinfo/overzicht.css"
     },
     {
       "name": "com_kampinfo.style.inschrijvingen",

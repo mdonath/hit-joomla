@@ -16,16 +16,16 @@ use  HITScoutingNL\Component\KampInfo\Site\Model\CourantModel;
  */
 class HtmlView extends BaseHtmlView {
 
-    public $project;
+    public $hitCourantData;
 
     public function display($tpl = null) {
-        /** @var OverzichtModel $model */
+        /** @var CourantModel $model */
         $model      = $this->getModel();
         /** @var CMSApplication $app */
         $app        = Factory::getApplication();
         $document   = $app->getDocument();
 
-        $this->project = $model->getProject();
+        $this->hitCourantData = $model->getHitCourantData();
 
         $document->getWebAssetManager()->useStyle('com_kampinfo.style.courant');
 

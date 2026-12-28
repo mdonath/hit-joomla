@@ -2,19 +2,18 @@
 
 namespace HITScoutingNL\Component\KampInfo\Site\View\Kiezer;
 
-use HITScoutingNL\Library\KampInfo\Helper\KampInfoHelper;
+
 
 \defined('_JEXEC') or die('Restricted Access');
 
-use DateTimeZone;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Uri\Uri;
 
-use  HITScoutingNL\Component\KampInfo\Site\Model\KiezerModel;
-
+use HITScoutingNL\Component\KampInfo\Site\Model\KiezerModel;
+use HITScoutingNL\Library\KampInfo\Helper\KampInfoHelper;
 
 /**
  * HTML View class voor de HIT Kiezer.
@@ -57,30 +56,20 @@ class HtmlView extends BaseHtmlView {
     private static function convertAllDatesToLocal($project) {
         $localTz = KampInfoHelper::getTimeZone();
 
-        $project->vrijdag = self::convertFromUtcToLocal($localTz, $project->vrijdag);
-        $project->maandag = self::convertFromUtcToLocal($localTz, $project->maandag);
+        $project->vrijdag = KampInfoHelper::convertFromUtcToLocal($localTz, $project->vrijdag);
+        $project->maandag = KampInfoHelper::convertFromUtcToLocal($localTz, $project->maandag);
 
         foreach ($project->hitPlaatsen as $plaats) {
             foreach ($plaats->kampen as $kamp) {
-                $kamp->startInschrijving = self::convertFromUtcToLocal($localTz, $kamp->startInschrijving);
-                $kamp->eindInschrijving = self::convertFromUtcToLocal($localTz, $kamp->eindInschrijving);
-                $kamp->startLoterij = self::convertFromUtcToLocal($localTz, $kamp->startLoterij);
-                $kamp->eindLoterij = self::convertFromUtcToLocal($localTz, $kamp->eindLoterij);
-                $kamp->startDatumTijd = self::convertFromUtcToLocal($localTz, $kamp->startDatumTijd);
-                $kamp->eindDatumTijd = self::convertFromUtcToLocal($localTz, $kamp->eindDatumTijd);
+                $kamp->startInschrijving = KampInfoHelper::convertFromUtcToLocal($localTz, $kamp->startInschrijving);
+                $kamp->eindInschrijving = KampInfoHelper::convertFromUtcToLocal($localTz, $kamp->eindInschrijving);
+                $kamp->startLoterij = KampInfoHelper::convertFromUtcToLocal($localTz, $kamp->startLoterij);
+                $kamp->eindLoterij = KampInfoHelper::convertFromUtcToLocal($localTz, $kamp->eindLoterij);
+                $kamp->startDatumTijd = KampInfoHelper::convertFromUtcToLocal($localTz, $kamp->startDatumTijd);
+                $kamp->eindDatumTijd = KampInfoHelper::convertFromUtcToLocal($localTz, $kamp->eindDatumTijd);
             }
         }
 
-    }
-    private static function convertFromUtcToLocal(DateTimeZone $localTz, ?string $utcDateStr): ?string {
-        if (empty($utcDateStr)) {
-            return null;
-        }
-
-        $utcTz = new DateTimeZone('UTC');
-        $date = new \DateTime($utcDateStr, $utcTz);
-        $date->setTimezone($localTz);
-        return $date->format('Y-m-d H:i:s');
     }
 
     /**

@@ -94,6 +94,17 @@ abstract class KampInfoHelper {
         return $date;
     }
 
+    public static function convertFromUtcToLocal(DateTimeZone $localTz, ?string $utcDateStr): ?string {
+        if (empty($utcDateStr)) {
+            return null;
+        }
+
+        $utcTz = new DateTimeZone('UTC');
+        $date = new \DateTime($utcDateStr, $utcTz);
+        $date->setTimezone($localTz);
+        return $date->format('Y-m-d H:i:s');
+    }
+
     /**
      * Returns the userTime zone if the user has set one, or the global config one
      * 

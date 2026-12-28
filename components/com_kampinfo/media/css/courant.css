@@ -1,0 +1,140 @@
+/* ===== HIT Courant (eigen artikel, menu HIT-activiteiten → HIT Courant) =====
+   Voorkant: /images/homepage/courant.jpg.
+   Knop linkt direct naar het Phoca-bestand (downloadteller telt mee).
+*/
+.hitco {
+    --g: #00A551;
+    --gd: #007A3D;
+    --gl: #E8F6EE;
+    --y: #FCDD17;
+    --ys: #FFF8D1;
+    --yd: #4a3f00;
+    --slab: "Roboto Slab", Georgia, serif;
+    line-height: 1.6;
+}
+
+.hitco *,
+.hitco *::before,
+.hitco *::after {
+    box-sizing: border-box;
+}
+
+.hitco :where(h2, p) {
+    margin: 0;
+}
+
+.hitco-main {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 44px;
+    align-items: center;
+    padding: 30px;
+    background: var(--ys);
+    border: 2px solid var(--y);
+    border-radius: 6px 30px 6px 30px;
+}
+
+.hitco-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .25);
+    transform: rotate(-3deg);
+    transition: transform .2s;
+}
+
+.hitco-main:hover .hitco-cover {
+    transform: rotate(0) scale(1.02);
+}
+
+.hitco-label {
+    display: inline-block;
+    margin-bottom: 10px !important;
+    padding: 2px 12px;
+    border-radius: 4px 12px 4px 12px;
+    background: var(--y);
+    color: var(--yd);
+    font-size: .85em;
+    font-weight: 600;
+}
+
+.hitco h2 {
+    margin-bottom: 12px;
+    font: 700 2em/1.15 var(--slab);
+    color: var(--gd);
+}
+
+.hitco-body>p {
+    margin-bottom: 12px;
+}
+
+.hitco-soon {
+    padding: 10px 14px;
+    background: #fff;
+    border-left: 4px solid var(--g);
+    border-radius: 0 10px 10px 0;
+}
+
+.hitco-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px !important;
+}
+
+.hitco .hitco-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 50px;
+    background: var(--g);
+    border: 2px solid var(--g);
+    color: #fff !important;
+    font-weight: 600;
+    font-size: .85em;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.hitco .hitco-btn:hover {
+    background: var(--gd);
+    border-color: var(--gd);
+}
+
+.hitco .hitco-btn-line {
+    background: #fff;
+    color: var(--gd) !important;
+}
+
+.hitco .hitco-btn-line:hover {
+    background: var(--gl);
+}
+
+.hitco-more {
+    margin-top: 22px !important;
+    color: #5f6368;
+    font-size: .95em;
+}
+
+.hitco-more a {
+    color: var(--gd) !important;
+    font-weight: 600;
+}
+
+@media (max-width: 760px) {
+    .hitco-main {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 22px;
+    }
+
+    .hitco-cover {
+        max-width: 200px;
+        margin: 0 auto;
+    }
+
+    .hitco h2 {
+        font-size: 1.6em;
+    }
+}
