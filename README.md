@@ -19,16 +19,17 @@ De website kun je dan benaderen via http://localhost en de backend via http://lo
 
 Bouwen applicatie
 -----------------
-In de root van het project staat een Ant build-file, `build.xml`.
+De ZIP-bestanden worden gebouwd met `tools/build.php` (PHP 8.1 of hoger met de zip-extensie).
 
-Met het commando `ant com_kampinfo` wordt het component gebouwd en in de map `docker/j5/work_directory/kampinfo` geplaatst.
+```sh
+php tools/build.php                          # alles, resultaat in dist/
+php tools/build.php com_kampinfo             # alleen deze extensie
+php tools/build.php pkg_kampinfo             # het package inclusief onderdelen
+```
 
-Voor de overige componenten geldt hetzelfde:
+Wat er in het package zit, staat in `packages/pkg_kampinfo/pkg_kampinfo.xml`. Een nieuw onderdeel hoef je alleen daar toe te voegen.
 
-- com_kampinfoimexport
-- plg_kampinfo
-- plg_group_cli
-- plg_kampinfo_cli
+Op GitHub bouwt de workflow `Build` de ZIP-bestanden bij elke push naar `joomla5`. Bij een tag die met `v` begint, komen ze ook in een release te staan.
 
 
 Deployen applicatie op lokale Docker
@@ -46,7 +47,7 @@ Dus:
 `php joomla/cli/joomla.php extension:install --path work_directory/kampinfo/com_kampinfo-3.0.0-*`
 
 Als het niet werkt:
-- Als je een of andere foutmelding krijgt met "Copy Failed", dan is de owner van de component mappen niet goed in `/var/www/html/administrator/components`. Die kun je dan goed zetten met `chown -R www-data:www-data /var/www/html/administrator/componentscom_kampinfo*`.
+- Als je een of andere foutmelding krijgt met "Copy Failed", dan is de owner van de component mappen niet goed in `/var/www/html/administrator/components`. Die kun je dan goed zetten met `chown -R www-data:www-data /var/www/html/administrator/components/com_kampinfo*`.
 - Let op dat je in `/var/www` staat en NIET in `/var/www/html`.
 
 Inloggen op de backend

@@ -1,12 +1,12 @@
 #!/bin/bash
 set -eux
 
-SOURCE_DIR=../j5/work_directory/kampinfo/
+SOURCE_DIR=../../dist/
 TARGET_DIR=components
 
 if ! [ -d $SOURCE_DIR ]; then
   echo "De componenten zijn nog niet gebouwd en/of staan niet in ${SOURCE_DIR}!"
-  echo "Bouw deze eerst door in de root van de source-dir het commando 'ant' uit te voeren."
+  echo "Bouw deze eerst door in de root van de source-dir het commando 'php tools/build.php --docker' uit te voeren."
   exit 1;
 fi
 
