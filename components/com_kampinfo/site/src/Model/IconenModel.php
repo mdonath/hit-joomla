@@ -4,8 +4,6 @@ namespace HITScoutingNL\Component\KampInfo\Site\Model;
 
 \defined('_JEXEC') or die('Restricted Access');
 
-use Joomla\CMS\Factory;
-
 use HITScoutingNL\Library\KampInfo\Helper\KampInfoHelper;
 
 /**

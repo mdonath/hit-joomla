@@ -87,14 +87,6 @@ abstract class KampInfoHelper {
         ];
     }
 
-
-
-
-
-
-
-
-
     /**
      * Formatteert een datum in yyyy-mm-dd formaat naar het dd-mm-yyyy formaat.
 
@@ -277,4 +269,21 @@ abstract class KampInfoHelper {
                 && $nu <= ((new Date($eindMoment))->getTimestamp());
     }
 
+    public static function voluitgeschreven(int $aantal) {
+        return [
+            0 => 'geen',
+            1 => 'ene',
+            2 => 'twee',
+            3 => 'drie',
+            4 => 'vier',
+            5 => 'vijf',
+            6 => 'zes',
+            7 => 'zeven',
+            8 => 'acht',
+            9 => 'negen',
+            10 => 'tien',
+            11 => 'elf',
+            12 => 'twaalf',
+        ][$aantal];
+    }
 }

@@ -2,13 +2,9 @@
 
 \defined('_JEXEC') or die('Restricted access');
 
-use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\HTML\HTMLHelper;
 
 /** @var HITScoutingNL\Component\KampInfo\Site\View\Plaats\HtmlView $this */
-
-// config
-$params = ComponentHelper::getParams('com_kampinfo');
 
 $plaats = $this->plaats;
 

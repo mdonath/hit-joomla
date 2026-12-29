@@ -99,6 +99,24 @@
     </fieldset>
 
     <fieldset
+        name="plaatsen"
+        label="Plaatsen"
+    >
+        <field
+            name="plaatsenIntro"
+            type="editor"
+            filter="safehtml"
+            label="Introductie plaatsenoverzicht"
+        />
+        <field
+            name="plaatsenKaart"
+            type="media"
+            label="Kaart van Nederland"
+            default="images/Projectteam/kaart/kaarthitplaatsen-2025.png"
+        />
+    </fieldset>
+
+    <fieldset
         name="permissions"
         label="JCONFIG_PERMISSIONS_LABEL"
         description="JCONFIG_PERMISSIONS_DESC"

@@ -1,0 +1,151 @@
+/* ===== Plaatsenoverzicht (artikel 5, /hit-plaatsen/overzicht) =====
+   Intro + kaart, daaronder 8 plaatskaarten met sfeerfoto (/images/<Plaats>/sfeer-1.jpg) en logo. */
+
+   .ki-plaatsen *,
+.ki-plaatsen *::before,
+.ki-plaatsen *::after {
+    box-sizing: border-box;
+}
+
+.ki-plaatsen :where(h2, h3, p) {
+    margin: 0;
+}
+
+.ki-plaatsen h2 {
+    font: 700 1.6em/1.2 var(--slab);
+    color: var(--gd);
+    margin-bottom: 16px;
+}
+
+.ki-plaatsen-top {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 36px;
+    align-items: center;
+    margin-bottom: 44px;
+}
+
+.ki-plaatsen-intro p {
+    margin-bottom: 12px;
+}
+
+.ki-plaatsen-map img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.ki-plaatsen-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.ki-plaatsen .ki-plaatsen-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .05);
+    color: #222 !important;
+    text-decoration: none;
+    transition: transform .15s, box-shadow .15s;
+}
+
+.ki-plaatsen .ki-plaatsen-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .12);
+}
+
+.ki-plaatsen-photo {
+    display: block;
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+}
+
+.ki-plaatsen-logo {
+    position: absolute;
+    top: 118px;
+    left: 14px;
+    width: 88px;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, .25);
+}
+
+.ki-plaatsen-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 36px 16px 16px;
+}
+
+.ki-plaatsen-body b {
+    font: 700 1.2em/1.2 var(--slab);
+    color: var(--gd);
+}
+
+.ki-plaatsen-body span {
+    font-size: .88em;
+    line-height: 1.35;
+    color: #444;
+    margin-top: 4px;
+}
+
+.ki-plaatsen-body small {
+    color: #5f6368;
+    font-size: .8em;
+    margin-top: 2px;
+}
+
+.ki-plaatsen-more {
+    margin-top: auto;
+    padding-top: 12px;
+    color: var(--gd);
+    font-weight: 600;
+    font-size: .85em;
+}
+
+.ki-plaatsen-card:hover .ki-plaatsen-more {
+    text-decoration: underline;
+}
+
+@media (max-width: 1000px) {
+    .ki-plaatsen-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 760px) {
+    .ki-plaatsen-top {
+        grid-template-columns: 1fr;
+    }
+
+    .ki-plaatsen-map {
+        max-width: 260px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 420px) {
+    .ki-plaatsen-grid {
+        gap: 12px;
+    }
+
+    .ki-plaatsen-photo {
+        height: 110px;
+    }
+
+    .ki-plaatsen-logo {
+        top: 90px;
+        width: 72px;
+    }
+
+    .ki-plaatsen-body {
+        padding: 34px 12px 12px;
+    }
+}

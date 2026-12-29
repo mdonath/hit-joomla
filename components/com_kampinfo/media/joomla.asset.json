@@ -36,6 +36,11 @@
       "uri": "com_kampinfo/plaats.css"
     },
     {
+      "name": "com_kampinfo.style.plaatsen",
+      "type": "style",
+      "uri": "com_kampinfo/plaatsen.css"
+    },
+    {
       "name": "com_kampinfo.style.inschrijvingen",
       "type": "style",
       "uri": "com_kampinfo/inschrijvingen.css"
