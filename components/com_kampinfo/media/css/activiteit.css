@@ -1,82 +1,227 @@
 /* ===== Kamppagina's (KampInfo: /hits-in-<plaats>-<jaar>/<kamp>) =====
-   Alleen opmaak; KampInfo zelf is niet aangepast.
-   Indeling: tekst links; rechts activiteitengebieden, geel kaartje (iconen + Plaats/Datum/Leeftijd/Groep/Prijs) en foto's. */
+ * Indeling: tekst links; rechts activiteitengebieden, geel kaartje (iconen + Plaats/Datum/Leeftijd/Groep/Prijs) en foto's.
+ */
+
 .ki-kamp {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 290px;
     grid-template-rows: auto auto 1fr;
     column-gap: 40px;
     align-items: start;
-    display: grid;
+
+    &>.ki-kamp-sidebar {
+
+        &>.ki-kamp-activiteitengebieden {
+            grid-column: 2;
+            grid-row: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 30px 0 12px;
+
+            & img {
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        &>.geel-kaartje {
+            grid-column: 2;
+            grid-row: 2;
+            margin: 0 0 18px;
+            padding: 18px;
+            background: var(--ys);
+            border: 2px solid var(--y);
+            border-radius: 6px 26px;
+
+            & img.hiticon {
+                width: 30px;
+                height: 30px;
+            }
+
+            &>p:first-child {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 4px;
+                margin: 0 0 12px;
+            }
+
+            &>p:last-of-type {
+                margin: 0;
+                padding-top: 8px;
+                border-top: 1px dashed var(--y);
+                color: var(--yd);
+                line-height: 1.45;
+
+                & b {
+                    font-weight: 700;
+                }
+
+                /* Gegevens onder elkaar: "|"-scheidingstekens (spans zonder style) weg, afbreken toestaan (KampInfo zet nowrap) */
+                &>span:not([style]) {
+                    display: none;
+                }
+
+                &>span[style] {
+                    display: block;
+                    padding: 5px 0;
+                    white-space: normal !important;
+                    border-bottom: 1px dashed rgba(74, 63, 0, .15);
+                }
+
+                &>span[style]:last-child {
+                    border-bottom: 0;
+                    padding-bottom: 0;
+                }
+            }
+        }
+    }
+
+    &>.ki-kamp-main {
+        display: contents;
+
+        & hgroup h3 {
+            margin: 0 0 18px;
+            font: 700 1.25em/1.3 var(--slab);
+            color: var(--gd);
+        }
+
+        & iframe {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            aspect-ratio: 16/9;
+            border: 0;
+            border-radius: 12px;
+        }
+
+        /* Tekst die uit Word is geplakt (vaste A4-breedte) */
+        & :is(.docx-wrapper, section.docx) {
+            width: auto !important;
+            min-height: 0 !important;
+            padding: 0 !important;
+            background: none !important;
+            box-shadow: none !important;
+        }
+
+        &>.ki-kamp-tekst {
+            grid-column: 1;
+            grid-row: 1 / span 3;
+            width: auto;
+            max-width: none;
+            padding: 0;
+            margin: 0;
+            overflow-wrap: anywhere;
+
+            & a {
+                color: var(--gd) !important;
+                font-weight: 600;
+            }
+
+            &>h3 {
+                margin: 32px 0 12px;
+                padding-top: 18px;
+                border-top: 2px dotted var(--y);
+                font: 700 1.2em/1.3 var(--slab);
+                color: var(--gd);
+            }
+
+            &>table {
+                display: block;
+                width: fit-content;
+                max-width: 100%;
+                margin-bottom: 12px;
+                padding: 10px 14px;
+                background: var(--gl);
+                border: 0;
+                border-radius: 14px;
+
+                & td {
+                    padding: 6px 10px 6px 0;
+                    border: 0;
+                    vertical-align: middle;
+                }
+
+                & img {
+                    width: 32px;
+                    height: 32px;
+                }
+            }
+        }
+
+        &>.ki-kamp-photos {
+            grid-column: 2;
+            grid-row: 3;
+            width: auto;
+            max-width: none;
+            padding: 0;
+            margin: 0;
+
+            & img {
+                display: block;
+                width: 100%;
+                height: auto;
+                margin-bottom: 12px;
+                border-radius: 12px;
+            }
+
+            & img:first-child {
+                border-radius: 6px 26px;
+            }
+        }
+    }
 }
 
-.ki-kamp .ki-kamp-subtitel {
-    margin: 0 0 18px;
-    font: 700 1.25em/1.3 var(--slab);
-    color: var(--gd);
-}
+@media (max-width:800px) {
 
-.ki-kamp .ki-kamp-meerweten table {
-    display: block;
-    width: fit-content;
-    max-width: 100%;
-    margin-bottom: 12px;
-    padding: 10px 14px;
-    background: var(--gl);
-    border: 0;
-    border-radius: 14px;
-}
+    .ki-kamp {
+        display: flex;
+        flex-direction: column;
 
-.ki-kamp .activiteitengebied {
-    width: 40px;
-    height: 40px;
-}
+        &>* {
+            min-width: 0;
+            max-width: 100%;
+            overflow-wrap: anywhere;
+        }
 
-.ki-kamp .hiticon {
-    width: 30px;
-    height: 30px;
-}
+        &>.ki-kamp-sidebar {
 
-.ki-kamp .icoontjes {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    margin: 0 0 12px;
-}
+            &>.ki-kamp-activiteitengebieden {
+                order: 1;
+                margin-top: 0;
+            }
 
-.ki-kamp-detail {
-    grid-column: 2;
-    grid-row: 2;
-    margin: 0 0 18px;
-    padding: 18px;
-    background: var(--ys);
-    border: 2px solid var(--y);
-    border-radius: 6px 26px 6px 26px;
-}
+            &>.geel-kaartje {
+                order: 2;
+                margin-bottom: 22px;
+            }
+        }
 
-.ki-kamp .ki-kamp-feiten {
-    display: block;
-    padding: 5px 0;
-    white-space: normal !important;
-    border-bottom: 1px dashed rgba(74, 63, 0, .15);
-}
+        &>.ki-kamp-main {
+            &>* {
+                min-width: 0;
+                max-width: 100%;
+                overflow-wrap: anywhere;
+            }
 
-.ki-kamp .ki-kamp-feiten>dt {
-    font-weight: normal;
-}
+            &>.ki-kamp-tekst {
+                order: 3;
+            }
 
-.ki-kamp .ki-kamp-feiten>dd {
-    font-weight: 700;
-}
+            &>.ki-kamp-photos {
+                order: 4;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+                margin-top: 24px;
 
-.ki-kamp .ki-kamp-photos img {
-    display: block;
-    width: 100%;
-    height: auto;
-    margin-bottom: 12px;
-    border-radius: 12px;
-}
-
-.ki-kamp .ki-kamp-photos img:first-child {
-    border-radius: 6px 26px 6px 26px;
+                & img {
+                    height: 150px;
+                    margin: 0;
+                    object-fit: cover;
+                }
+            }
+        }
+    }
 }
