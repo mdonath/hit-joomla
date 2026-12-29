@@ -27,6 +27,7 @@ class HtmlView extends BaseHtmlView {
 
         $this->project = $model->getProject();
 
+        $document->getWebAssetManager()->useStyle('com_kampinfo.style.common');
         $document->getWebAssetManager()->useStyle('com_kampinfo.style.overzicht');
 
         parent::display($tpl);

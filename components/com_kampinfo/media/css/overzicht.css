@@ -1,52 +1,234 @@
-.overzichtHeader {
-    margin-top: 1em;
+/* ===== Activiteitenoverzicht (KampInfo: /hit-activiteiten/overzicht) =====
+   Alleen opmaak. De tabel heeft per plaats een thead (kop) en tbody (kampen). */
+
+/* ----- Tabel ----- */
+#overzicht {
+    width: 100%;
+    margin-top: 20px;
+    border: 0;
+    border-collapse: separate;
+    border-spacing: 0;
 }
 
-table#overzicht,
-table#overzicht td { 
-    border: solid #C7E0C5 1px;
+#overzicht thead,
+#overzicht tfoot {
+    background: none;
 }
 
-table#overzicht thead, table#overzicht tfoot {
-    background-color: #C7E0C5;
-}
-table#overzicht th a {
-    font-size: medium;
+#overzicht .kolom1 {
+    width: 30%;
 }
 
-table#overzicht tfoot {
-    font-size: x-small;
+#overzicht .kolom2 {
+    width: 60px;
 }
 
-table#overzicht td {
-    background-color: white;
+#overzicht .kolom3 {
+    width: 10%;
+}
+
+/* ----- Kop ----- */
+#overzicht thead th {
+    padding: 10px 12px;
+    background: var(--g);
+    color: var(--w);
+    border: 0;
+    text-align: left;
+    vertical-align: middle;
+    font-size: .75em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+}
+
+#overzicht thead th:first-child {
+    border-radius: 14px 0 0 0;
+}
+
+#overzicht thead th:last-child {
+    border-radius: 0 14px 0 0;
+}
+
+#overzicht thead th.kolom1 {
+    font: 700 1.25rem/1.2 var(--slab);
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+#overzicht thead th a {
+    color: var(--w) !important;
+    font-size: inherit;
+    text-decoration: none;
+}
+
+#overzicht thead th a::after {
+    content: " →";
+    font-size: .8em;
+    opacity: .8;
+}
+
+#overzicht thead th a:hover {
+    text-decoration: underline;
+}
+
+/* ----- Kampen ----- */
+#overzicht tbody td {
+    padding: 8px 12px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
     text-align: center;
+    vertical-align: middle;
+    background: var(--w);
 }
 
-table#overzicht td img, table#overzicht td a {
+#overzicht tbody td:first-child {
+    border-left: 1px solid var(--line);
+}
+
+#overzicht tbody td:last-child {
+    border-right: 1px solid var(--line);
+}
+
+#overzicht tbody tr:nth-child(even) td {
+    background: #f8faf7;
+}
+
+#overzicht tbody tr:hover td {
+    background: var(--gl);
+}
+
+#overzicht tbody tr:last-child td {
+    border-bottom: 28px solid var(--w);
+    box-shadow: inset 0 -1px 0 var(--line);
+}
+
+#overzicht tbody tr:last-child td:first-child {
+    border-radius: 0 0 0 14px;
+}
+
+#overzicht tbody tr:last-child td:last-child {
+    border-radius: 0 0 14px 0;
+}
+
+#overzicht td.kolom1,
+#overzicht td.kolom4 {
+    text-align: left;
+}
+
+#overzicht td.kolom2,
+#overzicht td.kolom3 {
+    white-space: nowrap;
+}
+
+#overzicht td.kolom2 {
+    color: var(--yd);
+    font-weight: 700;
+    font-size: .9rem;
+}
+
+#overzicht td.kolom3 {
+    color: #5f6368;
+    font-size: .9em;
+}
+
+table#overzicht td a {
     float: left;
 }
 
 table#overzicht td img {
-    margin: 0px;
+    float: left;
+    margin: 0;
 }
 
-.kolom2, .kolom3 {
+#overzicht td.kolom1 a {
+    float: none;
+    color: var(--gd) !important;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#overzicht td.kolom1 a:hover {
+    text-decoration: underline;
+}
+
+#overzicht td.kolom4 img {
+    float: none;
+    width: auto;
+    height: 22px !important;
+    margin: 1px !important;
+    vertical-align: middle;
+}
+
+/* ----- Voet ----- */
+table#overzicht tfoot {
     font-size: small;
 }
 
-.kolom1 {
-    width: 30%;
-    text-align: left !important;
+#overzicht tfoot th {
+    padding: 4px 2px 0;
+    border: 0;
+    background: none;
+    color: #5f6368;
+    font-size: .8em;
+    font-weight: 400;
+    text-align: center;
 }
-.kolom2 {
-    width: 60px;
-}
-.kolom3 {
-    width: 10%;
-}
-.kolom4 img {
-    margin-left: 2px !important;;
-    margin-bottom: 2px !important;;
-    height: 2em !important;;
+
+/* ----- Mobiel ----- */
+@media (max-width: 700px) {
+
+    #overzicht,
+    #overzicht thead,
+    #overzicht tbody,
+    #overzicht tfoot {
+        display: block;
+    }
+
+    #overzicht tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    #overzicht th,
+    #overzicht td {
+        width: auto !important;
+    }
+
+    #overzicht .kolom3,
+    #overzicht thead .kolom2,
+    #overzicht thead .kolom4 {
+        display: none;
+    }
+
+    #overzicht thead th.kolom1 {
+        border-radius: 14px 14px 0 0;
+    }
+
+    #overzicht tbody tr {
+        border: 1px solid var(--line);
+        border-top: 0;
+    }
+
+    #overzicht tbody tr:nth-child(even) {
+        background: #f8faf7;
+    }
+
+    #overzicht tbody td,
+    #overzicht tbody tr:last-child td {
+        border: 0;
+        box-shadow: none;
+        border-radius: 0;
+        background: none !important;
+    }
+
+    #overzicht tbody tr:last-child {
+        margin-bottom: 24px;
+        border-radius: 0 0 14px 14px;
+    }
+
+    #overzicht td.kolom4 {
+        grid-column: 1 / -1;
+        padding-top: 0;
+    }
+
 }
