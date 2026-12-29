@@ -67,7 +67,7 @@
     align-items: center;
     gap: 12px;
     padding: 10px 12px;
-    background: #fff;
+    background: var(--w);
     border: 1px solid var(--line);
     border-radius: 12px;
 }

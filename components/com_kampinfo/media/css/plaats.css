@@ -111,7 +111,7 @@
     border-radius: 50px;
     background: var(--g);
     border: 2px solid var(--g);
-    color: #fff !important;
+    color: var(--w) !important;
     font-weight: 600;
     font-size: .8em;
     letter-spacing: .03em;
@@ -126,7 +126,7 @@
 }
 
 .ki-plaats .ki-plaats-btn-line {
-    background: #fff;
+    background: var(--w);
     color: var(--gd) !important;
 }
 
@@ -178,7 +178,7 @@
     gap: 10px 12px;
     align-content: start;
     padding: 18px 18px 14px;
-    background: #fff;
+    background: var(--w);
     border: 1px solid var(--line);
     border-top: 4px solid var(--g);
     border-radius: 14px;
@@ -261,7 +261,7 @@
     padding: 0 10px;
     border-radius: 50px;
     background: var(--r);
-    color: #fff;
+    color: var(--w);
     font-size: .75em;
     font-weight: 700;
     line-height: 1.7;
@@ -294,7 +294,7 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: #fff;
+    background: var(--w);
     border: 2px solid var(--g);
     color: var(--gd) !important;
     transition: background .15s, color .15s;
@@ -302,7 +302,7 @@
 
 .ki-plaats .ki-plaats-social a:hover {
     background: var(--g);
-    color: #fff !important;
+    color: var(--w) !important;
 }
 
 .ki-plaats-social svg {
@@ -339,7 +339,7 @@
     height: 26px;
     padding: 7px 6px 7px 8px;
     border-radius: 50%;
-    background: #fff;
+    background: var(--w);
     fill: #00A551;
     flex: 0 0 auto;
 }

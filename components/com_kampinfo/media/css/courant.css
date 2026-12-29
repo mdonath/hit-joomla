@@ -59,7 +59,7 @@
 
 .ki-courant-soon {
     padding: 10px 14px;
-    background: #fff;
+    background: var(--w);
     border-left: 4px solid var(--g);
     border-radius: 0 10px 10px 0;
 }
@@ -77,7 +77,7 @@
     border-radius: 50px;
     background: var(--g);
     border: 2px solid var(--g);
-    color: #fff !important;
+    color: var(--w) !important;
     font-weight: 600;
     font-size: .85em;
     letter-spacing: .03em;
@@ -91,7 +91,7 @@
 }
 
 .ki-courant .ki-courant-btn-line {
-    background: #fff;
+    background: var(--w);
     color: var(--gd) !important;
 }
 
