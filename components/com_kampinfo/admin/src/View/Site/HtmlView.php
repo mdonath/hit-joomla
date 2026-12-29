@@ -47,6 +47,10 @@ class HtmlView extends BaseHtmlView {
         $toolbar->apply('site.apply');
         // Button: Save & Close
         $toolbar->save('site.save');
+        // Button: Overnemen
+        $toolbar
+            ->standardButton('overnemen', 'Plaatspagina overnemen van vorig jaar', 'site.overnemen')
+            ->icon('icon-copy');
         // Button: Close
         $toolbar->cancel('site.cancel', $isNew ? 'JTOOLBAR_CANCEL' : 'JTOOLBAR_CLOSE');
     }

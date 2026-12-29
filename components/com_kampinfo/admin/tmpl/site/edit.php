@@ -56,6 +56,15 @@ $user = $this->getCurrentUser();
             </div>
         </div>
         <?php echo HTMLHelper::_('uitab.endTab'); ?>
+        <?php echo HTMLHelper::_('uitab.endTab'); ?>
+
+        <?php echo HTMLHelper::_('uitab.addTab', 'myTab', 'plaatspagina', 'Plaatspagina'); ?>
+        <div class="row">
+            <div class="col-lg-12">
+                <div><?php echo $this->form->renderFieldset('plaatspagina'); ?></div>
+            </div>
+        </div>
+        <?php echo HTMLHelper::_('uitab.endTab'); ?>
 
         <?php echo HTMLHelper::_('uitab.addTab', 'myTab', 'helpdesk', 'Helpdesk'); ?>
         <div class="row">

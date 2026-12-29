@@ -123,7 +123,6 @@ class SiteModel extends AdminModel {
         }
     }
 
-
     public function copyKampen(&$pks) {
         /** @var SiteTable $table */
         $table = $this->getTable();
@@ -148,6 +147,21 @@ class SiteModel extends AdminModel {
         }
 
         return $table->copyKampen($pks);
+    }
+
+    public function overnemenPlaatspagina(int $siteId) {
+        /** @var SiteTable $table */
+        $table = $this->getTable();
+
+        if (!$table->load($siteId)) {
+            return false;
+        }
+
+        if (!$this->canEdit($table)) {
+            return false;
+        }
+
+        return $table->overnemenPlaatspagina($siteId);
     }
 
     public function akkoordPlaats(&$pks, $value = 1) {

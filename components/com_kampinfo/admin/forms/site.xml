@@ -69,6 +69,80 @@
         />
     </fieldset>
 
+    <fieldset name="plaatspagina">
+        <field  name="paginaRegio"
+                type="text"
+                label="Provincie / regio"
+        />
+        <field  name="paginaTerrein"
+                type="text"
+                label="Naam terrein"
+        />
+        <field  name="paginaTerreinPlaats"
+                type="text"
+                label="Plaats van het terrein"
+        />
+        <field  name="paginaLogo"
+                type="media"
+                label="Logo (staand)"
+        />
+        <field  name="paginaLogoLiggend"
+                type="media"
+                label="Logo (liggend)"
+        />
+        <field  name="paginaHero"
+                type="media"
+                label="Kopfoto"
+        />
+        <field  name="paginaIntro"
+                type="editor"
+                filter="safehtml"
+                label="Introductie"
+        />
+        <field  name="paginaFoto1"
+                type="media"
+                label="Sfeerfoto 1 (groot)"
+        />
+        <field  name="paginaFoto1Alt"
+                type="text"
+                label="Omschrijving foto 1"
+        />
+        <field  name="paginaFoto2"
+                type="media"
+                label="Sfeerfoto 2 (groot)"
+        />
+        <field  name="paginaFoto2Alt"
+                type="text"
+                label="Omschrijving foto 2"
+        />
+        <field  name="paginaFoto3"
+                type="media"
+                label="Sfeerfoto 3 (groot)"
+        />
+        <field  name="paginaFoto3Alt"
+                type="text"
+                label="Omschrijving foto 3"
+        />
+        <field  name="paginaRoute"
+                type="editor"
+                filter="safehtml"
+                label="Route en locatie"
+        />
+        <field  name="paginaEmail"
+                type="email"
+                label="Algemeen e-mailadres"
+        />
+        <field  name="paginaEmailLabel"
+                type="text"
+                label="Tekst voor het e-mailadres"
+        />
+        <field  name="paginaContact"
+                type="editor"
+                filter="safehtml"
+                label="Contact (extra, mag leeg)"
+        />
+    </fieldset>
+
     <fieldset name="helpdesk">
         <field  name="noteHelpdesk"
                 type="note" 

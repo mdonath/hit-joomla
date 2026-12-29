@@ -43,6 +43,23 @@ CREATE TABLE `#__kampinfo_hitsite` (
 ,   `socialmediaInstagram`                  VARCHAR(100)
 ,   `akkoordHitPlaats`                      BOOLEAN
 ,   `published`                             SMALLINT(3)     NOT NULL    DEFAULT '0'
+,   `paginaRegio`                           VARCHAR(100)    NULL
+,   `paginaTerrein`                         VARCHAR(150)    NULL
+,   `paginaTerreinPlaats`                   VARCHAR(100)    NULL
+,   `paginaIntro`                           MEDIUMTEXT      NULL
+,   `paginaLogo`                            VARCHAR(255)    NULL
+,   `paginaLogoLiggend`                     VARCHAR(255)    NULL
+,   `paginaHero`                            VARCHAR(255)    NULL
+,   `paginaFoto1`                           VARCHAR(255)    NULL
+,   `paginaFoto1Alt`                        VARCHAR(150)    NULL
+,   `paginaFoto2`                           VARCHAR(255)    NULL
+,   `paginaFoto2Alt`                        VARCHAR(150)    NULL
+,   `paginaFoto3`                           VARCHAR(255)    NULL
+,   `paginaFoto3Alt`                        VARCHAR(150)    NULL
+,   `paginaRoute`                           MEDIUMTEXT      NULL
+,   `paginaEmail`                           VARCHAR(100)    NULL
+,   `paginaEmailLabel`                      VARCHAR(150)    NULL
+,   `paginaContact`                         MEDIUMTEXT      NULL
 ,    PRIMARY KEY (`id`)
 );
 

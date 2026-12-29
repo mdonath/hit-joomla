@@ -97,7 +97,7 @@ class SiteTable extends Table {
         return \count($this->getErrors()) == 0;
     }
 
-    public function copyKampen($pks) {
+    public function copyKampen(array $pks) {
         $aantalVerwerktePlaatsen = 0;
         foreach ($pks as $pk) {
             if ($this->copyKampenVoorPlaats($pk)) {
@@ -107,10 +107,73 @@ class SiteTable extends Table {
         return $aantalVerwerktePlaatsen;
     }
 
-    private function copyKampenVoorPlaats($siteId) {
+    public function overnemenPlaatspagina(int $siteId) {
         $app = Factory::getApplication();
         // Get an instance of the table
-        $db = $this->getDbo();
+        $db = $this->getDatabase();
+        $table = new SiteTable($db);
+
+        // Haal de HIT plaats op
+        if (!$table->load($siteId)) {
+            $this->setError($table->getError());
+        }
+
+        $plaatsNaam = $table->naam;
+
+        // Als de plaats er vorig jaar nog niet was -> stop
+        $plaatsIdVorigJaar = $this->getHitPlaatsIdVanVorigJaar($db, $siteId);
+        if (empty($plaatsIdVorigJaar)) {
+            $app->enqueueMessage("HIT {$plaatsNaam} bestond vorig jaar nog niet! Er is niets gekopieerd.", 'error');
+            return -1;
+        }
+
+        // Haal de plaatspagina van vorig jaar op
+        $tableVorigJaar = new SiteTable($db);
+        if (!$tableVorigJaar->load($plaatsIdVorigJaar)) {
+            $this->setError($tableVorigJaar->getError());
+        }
+
+        // Kopieer de plaatpagina gegevens van vorig jaar naar dit jaar, maar alleen als de velden nog niet gevuld zijn
+        $properties = [];
+        $propertiesToCopy = [
+            'paginaRegio',
+            'paginaTerrein',
+            'paginaTerreinPlaats',
+            'paginaTerreinIntro',
+            'paginaIntro',
+            'paginaLogo',
+            'paginaLogoLiggend',
+            'paginaHero',
+            'paginaFoto1',
+            'paginaFoto1Alt',
+            'paginaFoto2',
+            'paginaFoto2Alt',
+            'paginaFoto3',
+            'paginaFoto3Alt',
+            'paginaRoute',
+            'paginaEmail',
+            'paginaEmailLabel',
+            'paginaContact',
+        ];
+        foreach ($propertiesToCopy as $property) {
+            if (property_exists($table, $property) && empty($table->$property) && !empty($tableVorigJaar->$property)) {
+                $table->$property = $tableVorigJaar->$property;
+                $properties[] = $property;
+            }
+        }
+
+        $table->check();
+        if (!$table->store()) {
+            $this->setError($table->getError());
+        }
+
+        return \count($properties);
+    }
+
+    private function copyKampenVoorPlaats(int $siteId) {
+        $app = Factory::getApplication();
+        // Get an instance of the table
+        $db = $this->getDatabase();
         $table = new SiteTable($db);
 
         // Haal de HIT plaats op
