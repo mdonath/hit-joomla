@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="module" client="site" method="upgrade">
+
+    <description>MOD_HITVACATURES_XML_DESCRIPTION</description>
+
+    <name>mod_hitvacatures</name>
+    <version>1.0.0</version>
+
+    <creationDate>2026-11</creationDate>
+    <copyright>(C) 2026 HIT Scouting Nederland</copyright>
+    <author>HIT Projectteam</author>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <namespace path="src">HITScoutingNL\Module\HitVacatures</namespace>
+
+    <files>
+        <folder module="mod_hitvacatures">services</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+        <folder>language</folder>
+    </files>
+
+    <media destination="mod_hitvacatures" folder="media">
+        <filename>joomla.asset.json</filename>
+        <folder>css</folder>
+        <folder>js</folder>
+    </media>
+
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field
+                    name="organisation"
+                    type="text"
+                    default="HIT"
+                    required="true"
+                    label="MOD_HITVACATURES_FIELD_ORGANISATION_LABEL"
+                    description="MOD_HITVACATURES_FIELD_ORGANISATION_DESC"
+                />
+                <field
+                    name="default_order"
+                    type="list"
+                    default="place"
+                    label="MOD_HITVACATURES_FIELD_ORDER_LABEL"
+                >
+                    <option value="place">MOD_HITVACATURES_ORDER_PLACE</option>
+                    <option value="new">MOD_HITVACATURES_ORDER_NEW</option>
+                    <option value="deadline">MOD_HITVACATURES_ORDER_DEADLINE</option>
+                </field>
+                <field
+                    name="contact_email"
+                    type="email"
+                    default="medewerkers@hit.scouting.nl"
+                    validate="email"
+                    label="MOD_HITVACATURES_FIELD_CONTACT_LABEL"
+                    description="MOD_HITVACATURES_FIELD_CONTACT_DESC"
+                />
+                <field
+                    name="source_url"
+                    type="url"
+                    filter="url"
+                    default="https://vrijwilligers.scouting.nl/vacatures/?sort=latest&amp;organisation[]=hit"
+                    label="MOD_HITVACATURES_FIELD_SOURCE_URL_LABEL"
+                />
+                <field
+                    name="new_days"
+                    type="number"
+                    default="7"
+                    min="0"
+                    max="60"
+                    filter="integer"
+                    label="MOD_HITVACATURES_FIELD_NEW_DAYS_LABEL"
+                />
+                <field
+                    name="soon_days"
+                    type="number"
+                    default="14"
+                    min="0"
+                    max="60"
+                    filter="integer"
+                    label="MOD_HITVACATURES_FIELD_SOON_DAYS_LABEL"
+                />
+            </fieldset>
+
+            <fieldset name="advanced">
+                <field
+                    name="layout"
+                    type="modulelayout"
+                    label="JFIELD_ALT_LAYOUT_LABEL"
+                    class="form-select" validate="moduleLayout"
+                />
+                <field
+                    name="moduleclass_sfx"
+                    type="textarea"
+                    rows="3"
+                    validate="CssIdentifier"
+                    label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL"
+                />
+                <field
+                    name="api_url"
+                    type="url"
+                    filter="url"
+                    default="https://vrijwilligers.scouting.nl/wp-json/scouting-hrm/v1/"
+                    label="MOD_HITVACATURES_FIELD_API_URL_LABEL"
+                    description="MOD_HITVACATURES_FIELD_API_URL_DESC"
+                />
+                <field
+                    name="cache_minutes"
+                    type="number"
+                    default="15"
+                    min="1"
+                    max="1440"
+                    filter="integer"
+                    label="MOD_HITVACATURES_FIELD_CACHE_LABEL"
+                    description="MOD_HITVACATURES_FIELD_CACHE_DESC"
+                />
+            </fieldset>
+        </fields>
+    </config>
+</extension>

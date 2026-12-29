@@ -6,8 +6,9 @@
     <version>1.0.10</version>
 
     <creationDate>Oktober 2025</creationDate>
-    <copyright>2025</copyright>
+    <copyright>(C) 2025 HIT Scouting Nederland</copyright>
     <author>Martijn Donath</author>
+
     <namespace path="src">HITScoutingNL\Module\HitCountdown</namespace>
 
     <files>

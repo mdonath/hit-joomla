@@ -1,0 +1,25 @@
+{
+    "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+    "name": "mod_hitvacatures",
+    "version": "1.0.0",
+    "description": "HIT Vacatures",
+    "license": "GPL-2.0-or-later",
+    "assets": [
+        {
+            "name": "mod_hitvacatures",
+            "type": "style",
+            "uri": "mod_hitvacatures/vacatures.css"
+        },
+        {
+            "name": "mod_hitvacatures",
+            "type": "script",
+            "uri": "mod_hitvacatures/vacatures.js",
+            "dependencies": [
+                "core"
+            ],
+            "attributes": {
+                "defer": true
+            }
+        }
+    ]
+}
