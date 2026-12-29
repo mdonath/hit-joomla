@@ -50,12 +50,10 @@ function createInschrijfFormulierLink($template, $id) {
         </div>
 
         <div class="geel-kaartje">
-            <!-- Icoontjes-deel2 -->
-            <p class="icoontjes">
+            <p class="ki-kamp-icoontjes">
                 <?= HTMLHelper::_('kamp.icoontjes', $activiteit, 'large') ?>
             </p>
 
-            <!-- Detailgegevens -->
             <p class="detailgegevens">
                 <span style="white-space: nowrap;">Plaats: <b><?= $activiteit->plaats ?></b></span>
                 <?php
