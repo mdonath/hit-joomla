@@ -18,6 +18,7 @@ abstract class IcoonUtil {
                 $db->quoteName('i.tekst'),
                 $db->quoteName('i.volgorde'),
                 $db->quoteName('i.soort'),
+                $db->quoteName('i.groep'),
             ])
             ->from($db->quoteName('#__kampinfo_hiticon', 'i'))
             ->order($db->quoteName('i.bestandsnaam'))
@@ -34,7 +35,8 @@ abstract class IcoonUtil {
                     'bestandsnaam' => $icon->bestandsnaam,
                     'tekst' => $icon->tekst,
                     'volgorde' => $icon->volgorde,
-                    'soort' => $icon->soort
+                    'soort' => $icon->soort,
+                    'groep' => $icon->groep
                 ];
             }
             return $result;

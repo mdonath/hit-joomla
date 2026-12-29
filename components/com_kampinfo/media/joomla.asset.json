@@ -21,6 +21,11 @@
       "uri": "com_kampinfo/courant.css"
     },
     {
+      "name": "com_kampinfo.style.iconen",
+      "type": "style",
+      "uri": "com_kampinfo/iconen.css"
+    },
+    {
       "name": "com_kampinfo.style.overzicht",
       "type": "style",
       "uri": "com_kampinfo/overzicht.css"

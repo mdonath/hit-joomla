@@ -74,6 +74,27 @@ abstract class KampInfoHelper {
         ];
     }
 
+    public static function getHitIconGroepOptions() {
+        return [
+            "overnachten" => "Overnachten",
+            "soort" => "Soort kamp en onderweg",
+            "afstand" => "Afstand",
+            "inschrijven" => "Inschrijven",
+            "eten" => "Eten",
+            "kennis" => "Kennis en vaardigheden",
+            "regels" => "Meenemen en afspraken",
+            "kamppagina" => "Op de pagina van een kamp",
+        ];
+    }
+
+
+
+
+
+
+
+
+
     /**
      * Formatteert een datum in yyyy-mm-dd formaat naar het dd-mm-yyyy formaat.
 

@@ -1,0 +1,1 @@
+ALTER TABLE `#__kampinfo_hiticon` ADD COLUMN `groep` VARCHAR(50) NULL;

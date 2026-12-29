@@ -41,6 +41,13 @@
                 description="COM_KAMPINFO_HITICON_SOORT_DESC"
                 required="true"
         />
+        <field  name="groep"
+                type="Icongroep"
+                label="COM_KAMPINFO_HITICON_GROEP_LABEL"
+                description="COM_KAMPINFO_HITICON_GROEP_DESC"
+        >
+                <option value="">JNONE</option>
+        </field>
         <field  name="uitleg"
                 type="textarea"
                 label="COM_KAMPINFO_HITICON_UITLEG_LABEL"

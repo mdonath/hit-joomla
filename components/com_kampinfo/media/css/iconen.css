@@ -1,0 +1,110 @@
+/*
+ * ===== Betekenis iconen (artikel 13, /hit-activiteiten/symbolen) =====
+ */
+
+.ki-iconen *,
+.ki-iconen *::before,
+.ki-iconen *::after {
+    box-sizing: border-box;
+}
+
+.ki-iconen :where(h2, p, ul) {
+    margin: 0;
+}
+
+.ki-iconen-intro {
+    margin-bottom: 12px !important;
+}
+
+.ki-iconen-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 8px !important;
+    padding: 0;
+    list-style: none;
+}
+
+.ki-iconen-nav a {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 50px;
+    background: var(--gl);
+    color: var(--gd) !important;
+    font-size: .85em;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ki-iconen-nav a:hover {
+    background: var(--g);
+    color: #fff !important;
+}
+
+.ki-iconen section {
+    margin-top: 34px;
+    scroll-margin-top: 100px;
+}
+
+.ki-iconen h2 {
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px dotted var(--y);
+    font: 700 1.35em/1.2 var(--slab);
+    color: var(--gd);
+}
+
+.ki-iconen-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 10px;
+    padding: 0;
+    list-style: none;
+}
+
+.ki-iconen-grid li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.ki-iconen-grid img {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+}
+
+.ki-iconen-grid li.ki-iconen-wide {
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+}
+
+.ki-iconen-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.ki-iconen-row img {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+}
+
+.ki-iconen-wide>span:last-child {
+    flex: 1 1 220px;
+}
+
+.ki-iconen-wide>.ki-iconen-row {
+    flex: 0 1 auto;
+}
+
+@media (max-width: 500px) {
+    .ki-iconen-grid {
+        grid-template-columns: 1fr;
+    }
+}
