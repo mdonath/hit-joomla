@@ -6,8 +6,6 @@ namespace HITScoutingNL\Component\KampInfo\Site\Model;
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\View\GenericDataException;
-use Joomla\CMS\MVC\Model\BaseDatabaseModel;
-use Joomla\Database\ParameterType;
 
 use HITScoutingNL\Library\KampInfo\Helper\KampInfoHelper;
 use HITScoutingNL\Library\KampInfo\Icoon\IcoonUtil;
@@ -88,7 +86,7 @@ class ActiviteitModel extends AbstractKampInfoModel {
         }
     }
 
-    private function createActiviteitengebieden($activiteitengebieden) {
+    private function createActiviteitengebieden(string $activiteitengebieden) {
         $activiteitengebieden = explode(',', $activiteitengebieden);
         $options = KampInfoHelper::getActivityAreaOptions();
         $result = array();

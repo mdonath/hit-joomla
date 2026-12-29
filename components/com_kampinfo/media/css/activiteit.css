@@ -1,49 +1,82 @@
-h1.title {
-    max-width: 480px !important;
-    line-height:30px !important;
-    padding-bottom: 0px !important;
-}
-.rt-article h2 {
-    font-size: 18px !important;
-    color: rgb(26, 54, 141) !important;
-}
-
-.iconlist {
-    float: right;
+/* ===== Kamppagina's (KampInfo: /hits-in-<plaats>-<jaar>/<kamp>) =====
+   Alleen opmaak; KampInfo zelf is niet aangepast.
+   Indeling: tekst links; rechts activiteitengebieden, geel kaartje (iconen + Plaats/Datum/Leeftijd/Groep/Prijs) en foto's. */
+.ki-kamp {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    grid-template-rows: auto auto 1fr;
+    column-gap: 40px;
+    align-items: start;
+    display: grid;
 }
 
-.activiteitengebiedenlist img,
-.iconlist img {
-    margin-right: 0px !important;
+.ki-kamp .ki-kamp-subtitel {
+    margin: 0 0 18px;
+    font: 700 1.25em/1.3 var(--slab);
+    color: var(--gd);
 }
 
-.activiteitengebiedenlist {
-    float: left;
-    padding-top: 1em;
-}
-.kampdata {
-    float:right;
-    padding-top: 1em;
-}
-.kampdata table {
-    width: 190px;    
-}
-
-td.articleTekst {
-    vertical-align: top;
-    width: 480px;
-    padding-right: 15px;
-}
-.articleTekst p {
-    padding-bottom: .5em;
+.ki-kamp .ki-kamp-meerweten table {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin-bottom: 12px;
+    padding: 10px 14px;
+    background: var(--gl);
+    border: 0;
+    border-radius: 14px;
 }
 
-td.articleFotos {
-    vertical-align: top;
-    width: 190px;
-    text-align: right;
+.ki-kamp .activiteitengebied {
+    width: 40px;
+    height: 40px;
 }
 
-td.articleFotos img {
-    margin-right: 0px !important;
+.ki-kamp .hiticon {
+    width: 30px;
+    height: 30px;
+}
+
+.ki-kamp .icoontjes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0 0 12px;
+}
+
+.ki-kamp-detail {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0 0 18px;
+    padding: 18px;
+    background: var(--ys);
+    border: 2px solid var(--y);
+    border-radius: 6px 26px 6px 26px;
+}
+
+.ki-kamp .ki-kamp-feiten {
+    display: block;
+    padding: 5px 0;
+    white-space: normal !important;
+    border-bottom: 1px dashed rgba(74, 63, 0, .15);
+}
+
+.ki-kamp .ki-kamp-feiten>dt {
+    font-weight: normal;
+}
+
+.ki-kamp .ki-kamp-feiten>dd {
+    font-weight: 700;
+}
+
+.ki-kamp .ki-kamp-photos img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 12px;
+    border-radius: 12px;
+}
+
+.ki-kamp .ki-kamp-photos img:first-child {
+    border-radius: 6px 26px 6px 26px;
 }

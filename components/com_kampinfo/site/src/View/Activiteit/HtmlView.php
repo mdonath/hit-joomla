@@ -19,14 +19,16 @@ class HtmlView extends BaseHtmlView {
     public $activiteit;
 
     public function display($tpl = null) {
-        /** @var ActiviteitModel $model */
-        $model      = $this->getModel();
         /** @var CMSApplication $app */
         $app        = Factory::getApplication();
         $document   = $app->getDocument();
 
+        /** @var ActiviteitModel $model */
+        $model = $this->getModel();
+
         $this->activiteit = $model->getActiviteit();
 
+        $document->getWebAssetManager()->useStyle('com_kampinfo.style.common');
         $document->getWebAssetManager()->useStyle('com_kampinfo.style.activiteit');
 
         $document->setTitle($this->activiteit->naam . ' in ' . $this->activiteit->plaats);
