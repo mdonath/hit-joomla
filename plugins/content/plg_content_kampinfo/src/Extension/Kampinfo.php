@@ -25,7 +25,12 @@ final class Kampinfo extends AbstractContentPlugin implements BootableExtensionI
     }
 
     protected function getAllowedContexts() {
-        return ['com_content.article', 'com_content.featured', 'com_content.category'];
+        return [
+            'com_content.article',
+            'com_content.featured',
+            'com_content.category',
+            'com_kampinfo.plaats'
+        ];
     }
 
     public function boot(ContainerInterface $container) {

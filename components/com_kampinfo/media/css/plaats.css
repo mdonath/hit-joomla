@@ -1,0 +1,446 @@
+/* ===== Plaatspagina's (HIT Alphen, Dwingeloo, ...) =====  */
+.ki-plaats *,
+.ki-plaats *::before,
+.ki-plaats *::after {
+    box-sizing: border-box;
+}
+
+.ki-plaats :where(h2, h3, p, ul) {
+    margin: 0;
+}
+
+.ki-plaats :where(strong, b) {
+    font-weight: 600;
+}
+
+.ki-plaats h2 {
+    font: 700 1.6em/1.2 var(--slab);
+    color: var(--gd);
+}
+
+/* 1. Kop: introductie links, infokaartje (logo, terrein, knoppen) rechts */
+.ki-plaats-top {
+    display: grid;
+    grid-template-columns: 1fr 250px;
+    gap: 32px;
+    align-items: start;
+    margin-bottom: 44px;
+}
+
+.ki-plaats-kicker {
+    display: inline-block;
+    margin-bottom: 12px !important;
+    padding: 3px 12px;
+    border-radius: 4px 12px 4px 12px;
+    background: var(--y);
+    color: var(--yd);
+    font-weight: 600;
+    font-size: .85em;
+}
+
+.ki-plaats-intro p {
+    margin-bottom: 12px;
+}
+
+/* Sfeerfoto's onder de plaatstekst: 1 groot + 2 klein. Foto's: /images/<Plaats>/sfeer-1..3.jpg (900px breed) */
+.ki-plaats-photos {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: 130px 130px;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.ki-plaats-photos img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.ki-plaats-photos img:first-child {
+    grid-row: span 2;
+    border-radius: 6px 26px 6px 26px;
+}
+
+.ki-plaats-card {
+    padding: 22px 20px;
+    background: var(--ys);
+    border: 2px solid var(--y);
+    border-radius: 6px 26px 6px 26px;
+    text-align: center;
+}
+
+.ki-plaats-logo {
+    display: block;
+    width: 110px;
+    height: auto;
+    margin: 0 auto 16px;
+}
+
+.ki-plaats-where {
+    margin-bottom: 16px !important;
+    font-size: .95em;
+    line-height: 1.35;
+}
+
+.ki-plaats-where span {
+    display: block;
+    margin-bottom: 2px;
+    font-size: .72em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: #5f6368;
+}
+
+.ki-plaats-where b {
+    font-family: var(--slab);
+    color: var(--gd);
+}
+
+.ki-plaats-actions {
+    display: grid;
+    gap: 8px;
+}
+
+.ki-plaats .ki-plaats-btn {
+    display: block;
+    padding: 10px 16px;
+    border-radius: 50px;
+    background: var(--g);
+    border: 2px solid var(--g);
+    color: #fff !important;
+    font-weight: 600;
+    font-size: .8em;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-align: center;
+}
+
+.ki-plaats .ki-plaats-btn:hover {
+    background: var(--gd);
+    border-color: var(--gd);
+}
+
+.ki-plaats .ki-plaats-btn-line {
+    background: #fff;
+    color: var(--gd) !important;
+}
+
+.ki-plaats .ki-plaats-btn-line:hover {
+    background: var(--gl);
+}
+
+/* 2. Kampen als kaarten. KampInfo-tag: {kampinfo ... icons=1 hitcourant=1}
+   Uitvoer per kamp: div.kamp > span(naam, a) + span.leeftijd + span.icons(img) + span.hitcourant */
+#kampen {
+    scroll-margin-top: 100px;
+}
+
+.ki-plaats-kampen-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 20px;
+    margin-bottom: 16px;
+}
+
+.ki-plaats-kampen-head p {
+    color: #5f6368;
+    font-size: .95em;
+}
+
+.ki-plaats-kampen {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.ki-plaats-kampen>.moduletable,
+.ki-plaats-kampen>p,
+.ki-plaats-kampen>h3 {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.ki-plaats-kampen>p:empty {
+    display: none;
+}
+
+.ki-plaats .kamp {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px 12px;
+    align-content: start;
+    padding: 18px 18px 14px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--g);
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .05);
+    transition: transform .15s, box-shadow .15s;
+}
+
+.ki-plaats .kamp:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .1);
+}
+
+.ki-plaats .kamp>span:first-child {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.ki-plaats .kamp a {
+    font: 700 1.15em/1.25 var(--slab);
+    color: var(--gd) !important;
+    text-decoration: none;
+}
+
+.ki-plaats .kamp a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.ki-plaats .kamp .leeftijd {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    padding: 2px 10px;
+    border-radius: 50px;
+    background: var(--ys);
+    color: var(--yd);
+    font-size: .8em;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.ki-plaats .kamp .icons {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--line);
+}
+
+.ki-plaats .kamp .hitcourant {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    color: #444;
+    font-size: .92em;
+    line-height: 1.6;
+}
+
+.ki-plaats .kamp .icons img {
+    width: 26px;
+    height: 26px;
+}
+
+.ki-plaats .kamp .delim {
+    display: none;
+}
+
+/* Kamp vol (KampInfo-icoon vol.png): rode rand en label */
+.ki-plaats .kamp:has(img[src$="/vol.png"]) {
+    border-top-color: var(--r);
+}
+
+.ki-plaats .kamp:has(img[src$="/vol.png"])::before {
+    content: "Vol";
+    position: absolute;
+    top: -11px;
+    right: 14px;
+    padding: 0 10px;
+    border-radius: 50px;
+    background: var(--r);
+    color: #fff;
+    font-size: .75em;
+    font-weight: 700;
+    line-height: 1.7;
+}
+
+.ki-plaats-soon {
+    padding: 18px 22px;
+    background: var(--ys);
+    border: 2px solid var(--y);
+    border-radius: 20px 6px 20px 6px;
+}
+
+.ki-plaats-soon a {
+    color: var(--gd) !important;
+    font-weight: 600;
+}
+
+/* Socials in het infokaartje */
+.ki-plaats-social {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 16px !important;
+}
+
+.ki-plaats .ki-plaats-social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--g);
+    color: var(--gd) !important;
+    transition: background .15s, color .15s;
+}
+
+.ki-plaats .ki-plaats-social a:hover {
+    background: var(--g);
+    color: #fff !important;
+}
+
+.ki-plaats-social svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Filmknop in de plaatstekst (bijv. Harderwijk: <a class="ki-plaats-video" href="https://www.youtube.com/...">) */
+.ki-plaats a.ki-plaats-video {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 14px 3px 4px;
+    border-radius: 50px;
+    background: #FCDD17;
+    color: #4a3f00 !important;
+    font-weight: 600;
+    text-decoration: none;
+    vertical-align: middle;
+    transition: background-color .15s;
+}
+
+.ki-plaats a.ki-plaats-video:hover {
+    background: #f2d000;
+}
+
+.ki-plaats a.ki-plaats-video svg {
+    width: 26px;
+    height: 26px;
+    padding: 7px 6px 7px 8px;
+    border-radius: 50%;
+    background: #fff;
+    fill: #00A551;
+    flex: 0 0 auto;
+}
+
+/* 3. Route en contact onderaan; de knoppen in het kaartje scrollen hierheen */
+html:has(.ki-plaats) {
+    scroll-behavior: smooth;
+}
+
+.ki-plaats-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-top: 48px;
+}
+
+.ki-plaats-info>section {
+    scroll-margin-top: 100px;
+    padding: 24px 26px;
+    border: 2px solid var(--gl);
+    border-radius: 16px;
+}
+
+.ki-plaats-info>section:target {
+    border-color: var(--g);
+}
+
+.ki-plaats-info h2 {
+    margin-bottom: 12px;
+}
+
+.ki-plaats-info h3 {
+    margin: 16px 0 4px;
+    font: 700 1em/1.3 var(--slab);
+    color: var(--gd);
+}
+
+.ki-plaats-info p {
+    margin-bottom: 8px;
+}
+
+.ki-plaats-info ol {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.ki-plaats-info li {
+    margin-bottom: 6px;
+}
+
+.ki-plaats-info a {
+    color: var(--gd) !important;
+    font-weight: 600;
+}
+
+.ki-plaats-info img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+@media (max-width: 800px) {
+    .ki-plaats-top {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .ki-plaats-card {
+        display: grid;
+        grid-template-columns: 80px 1fr;
+        gap: 6px 16px;
+        align-items: center;
+        text-align: left;
+    }
+
+    .ki-plaats-logo {
+        width: 80px;
+        margin: 0;
+        grid-row: span 2;
+    }
+
+    .ki-plaats-where {
+        margin: 0 !important;
+    }
+
+    .ki-plaats-kampen {
+        grid-template-columns: 1fr;
+    }
+
+    .ki-plaats-photos {
+        grid-template-rows: 100px 100px;
+    }
+
+    .ki-plaats-info {
+        grid-template-columns: 1fr;
+    }
+
+    .ki-plaats-social {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+        margin-top: 4px !important;
+    }
+}

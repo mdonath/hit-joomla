@@ -4,6 +4,7 @@ namespace HITScoutingNL\Component\KampInfo\Site\Model;
 
 \defined('_JEXEC') or die('Restricted Access');
 
+use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Date\Date;
 use Joomla\CMS\MVC\View\GenericDataException;
 use Joomla\CMS\MVC\Model\BaseDatabaseModel;
@@ -84,7 +85,7 @@ abstract class AbstractKampInfoModel extends BaseDatabaseModel {
         }
     }
 
-    protected function getHitPlaats($hitsiteId) {
+    protected function getHitPlaats(int $hitsiteId) {
         $db = $this->getDatabase();
 
         $query = $db->getQuery(true)
@@ -99,6 +100,34 @@ abstract class AbstractKampInfoModel extends BaseDatabaseModel {
             ->bind(':hitsiteId', $hitsiteId, ParameterType::INTEGER)
         ;
 
+        try {
+            $db->setQuery($query);
+            $plaats = $db->loadObjectList();
+            return $plaats[0];
+        } catch (\Exception $e) {
+            throw new GenericDataException($e->getMessage(), 500);
+        }
+    }
+
+    protected function getHitPlaatsOpNaam(string $plaatsNaam) {
+        $huidigProjectId = ComponentHelper::getParams('com_kampinfo')->get('huidigeActieveJaar');
+
+        $db = $this->getDatabase();
+
+        $query = $db->getQuery(true)
+            ->select('s.*, p.jaar')
+            ->from($db->quoteName('#__kampinfo_hitsite', 's'))
+            ->join(
+                'LEFT',
+                $db->quoteName('#__kampinfo_hitproject', 'p'),
+                $db->quoteName('s.hitproject_id') .' = '. $db->quoteName('p.id')
+            )
+            ->where($db->quoteName('s.naam') .' = :plaatsNaam')
+            ->where($db->quoteName('p.id') .' = :huidig_project_id')
+            ->bind(':plaatsNaam', $plaatsNaam, ParameterType::STRING)
+            ->bind(':huidig_project_id', $huidigProjectId, ParameterType::INTEGER)
+        ;
+    
         try {
             $db->setQuery($query);
             $plaats = $db->loadObjectList();

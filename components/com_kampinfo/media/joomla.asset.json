@@ -11,6 +11,11 @@
       "uri": "com_kampinfo/activiteit.css"
     },
     {
+      "name": "com_kampinfo.style.common",
+      "type": "style",
+      "uri": "com_kampinfo/common.css"
+    },
+    {
       "name": "com_kampinfo.style.courant",
       "type": "style",
       "uri": "com_kampinfo/courant.css"
@@ -19,6 +24,11 @@
       "name": "com_kampinfo.style.overzicht",
       "type": "style",
       "uri": "com_kampinfo/overzicht.css"
+    },
+    {
+      "name": "com_kampinfo.style.plaats",
+      "type": "style",
+      "uri": "com_kampinfo/plaats.css"
     },
     {
       "name": "com_kampinfo.style.inschrijvingen",

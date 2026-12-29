@@ -12,7 +12,6 @@ use Joomla\CMS\Factory;
  */
 class OverzichtplaatsModel extends AbstractKampInfoModel {
 
-
     public function getPlaats() {
         $input = Factory::getApplication()->getInput();
         $hitsiteId = $input->getString('hitsite_id', '');

@@ -1,29 +1,17 @@
-/* ===== HIT Courant (eigen artikel, menu HIT-activiteiten → HIT Courant) =====
-   Voorkant: /images/homepage/courant.jpg.
-   Knop linkt direct naar het Phoca-bestand (downloadteller telt mee).
-*/
-.hitco {
-    --g: #00A551;
-    --gd: #007A3D;
-    --gl: #E8F6EE;
-    --y: #FCDD17;
-    --ys: #FFF8D1;
-    --yd: #4a3f00;
-    --slab: "Roboto Slab", Georgia, serif;
-    line-height: 1.6;
-}
-
-.hitco *,
-.hitco *::before,
-.hitco *::after {
+/*
+ * ===== HIT Courant (menu HIT-activiteiten → HIT Courant) ===== 
+ */
+.ki-courant *,
+.ki-courant *::before,
+.ki-courant *::after {
     box-sizing: border-box;
 }
 
-.hitco :where(h2, p) {
+.ki-courant :where(h2, p) {
     margin: 0;
 }
 
-.hitco-main {
+.ki-courant-main {
     display: grid;
     grid-template-columns: 260px 1fr;
     gap: 44px;
@@ -34,7 +22,7 @@
     border-radius: 6px 30px 6px 30px;
 }
 
-.hitco-cover {
+.ki-courant-cover {
     display: block;
     width: 100%;
     height: auto;
@@ -44,11 +32,11 @@
     transition: transform .2s;
 }
 
-.hitco-main:hover .hitco-cover {
+.ki-courant-main:hover .ki-courant-cover {
     transform: rotate(0) scale(1.02);
 }
 
-.hitco-label {
+.ki-courant-label {
     display: inline-block;
     margin-bottom: 10px !important;
     padding: 2px 12px;
@@ -59,31 +47,31 @@
     font-weight: 600;
 }
 
-.hitco h2 {
+.ki-courant h2 {
     margin-bottom: 12px;
     font: 700 2em/1.15 var(--slab);
     color: var(--gd);
 }
 
-.hitco-body>p {
+.ki-courant-body>p {
     margin-bottom: 12px;
 }
 
-.hitco-soon {
+.ki-courant-soon {
     padding: 10px 14px;
     background: #fff;
     border-left: 4px solid var(--g);
     border-radius: 0 10px 10px 0;
 }
 
-.hitco-actions {
+.ki-courant-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
     margin-top: 18px !important;
 }
 
-.hitco .hitco-btn {
+.ki-courant .ki-courant-btn {
     display: inline-block;
     padding: 12px 24px;
     border-radius: 50px;
@@ -97,44 +85,44 @@
     text-decoration: none;
 }
 
-.hitco .hitco-btn:hover {
+.ki-courant .ki-courant-btn:hover {
     background: var(--gd);
     border-color: var(--gd);
 }
 
-.hitco .hitco-btn-line {
+.ki-courant .ki-courant-btn-line {
     background: #fff;
     color: var(--gd) !important;
 }
 
-.hitco .hitco-btn-line:hover {
+.ki-courant .ki-courant-btn-line:hover {
     background: var(--gl);
 }
 
-.hitco-more {
+.ki-courant-more {
     margin-top: 22px !important;
     color: #5f6368;
     font-size: .95em;
 }
 
-.hitco-more a {
+.ki-courant-more a {
     color: var(--gd) !important;
     font-weight: 600;
 }
 
 @media (max-width: 760px) {
-    .hitco-main {
+    .ki-courant-main {
         grid-template-columns: 1fr;
         gap: 24px;
         padding: 22px;
     }
 
-    .hitco-cover {
+    .ki-courant-cover {
         max-width: 200px;
         margin: 0 auto;
     }
 
-    .hitco h2 {
+    .ki-courant h2 {
         font-size: 1.6em;
     }
 }

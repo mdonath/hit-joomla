@@ -27,6 +27,7 @@ class HtmlView extends BaseHtmlView {
 
         $this->hitCourantData = $model->getHitCourantData();
 
+        $document->getWebAssetManager()->useStyle('com_kampinfo.style.common');
         $document->getWebAssetManager()->useStyle('com_kampinfo.style.courant');
 
         parent::display($tpl);

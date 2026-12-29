@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<metadata>
+    <layout title="COM_KAMPINFO_PLAATS_VIEW_DEFAULT_TITLE">
+        <message>COM_KAMPINFO_PLAATS_VIEW_DEFAULT_DESC</message>
+    </layout>
+    <fields 
+            name="request"
+    >
+        <fieldset
+                name="request"
+        >
+            <field
+                    name="plaats"
+                    type="text"
+                    label="COM_KAMPINFO_PLAATS_FIELD_PLAATS_LABEL"
+                    description="COM_KAMPINFO_PLAATS_FIELD_PLAATS_DESC"
+                    required="true"
+            />
+        </fieldset>
+    </fields>
+</metadata>

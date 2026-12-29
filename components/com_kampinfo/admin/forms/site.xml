@@ -70,10 +70,6 @@
     </fieldset>
 
     <fieldset name="plaatspagina">
-        <field  name="paginaRegio"
-                type="text"
-                label="Provincie / regio"
-        />
         <field  name="paginaTerrein"
                 type="text"
                 label="Naam terrein"
@@ -81,6 +77,10 @@
         <field  name="paginaTerreinPlaats"
                 type="text"
                 label="Plaats van het terrein"
+        />
+        <field  name="paginaRegio"
+                type="text"
+                label="Provincie / regio"
         />
         <field  name="paginaLogo"
                 type="media"
@@ -109,7 +109,7 @@
         />
         <field  name="paginaFoto2"
                 type="media"
-                label="Sfeerfoto 2 (groot)"
+                label="Sfeerfoto 2 (klein)"
         />
         <field  name="paginaFoto2Alt"
                 type="text"
@@ -117,7 +117,7 @@
         />
         <field  name="paginaFoto3"
                 type="media"
-                label="Sfeerfoto 3 (groot)"
+                label="Sfeerfoto 3 (klein)"
         />
         <field  name="paginaFoto3Alt"
                 type="text"
